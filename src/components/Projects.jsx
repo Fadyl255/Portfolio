@@ -4,18 +4,13 @@ import {
   Bell,
   ChartColumn,
   CirclePlus,
-  ClipboardList,
-  Database,
-  Factory,
   Lock,
   Monitor,
   Network,
   ScanSearch,
   Server,
   ShieldCheck,
-  UserCheck,
   Users,
-  Workflow,
   X,
 } from 'lucide-react'
 import { usePreferences } from '../context/Preferences.jsx'
@@ -62,32 +57,6 @@ function Cover({ id, className = '' }) {
         </span>
       </>
     ),
-    erp: (
-      <>
-        <span className={`${tile} left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 bg-[#1cb3d9] text-white`}>
-          <Database size={50} strokeWidth={1.4} />
-        </span>
-        <span className={`${tile} left-[20%] top-[30%] h-14 w-14 bg-[#3a4a8c] text-white`}>
-          <Factory size={28} />
-        </span>
-        <span className={`${tile} right-[18%] top-[48%] h-14 w-14 bg-white text-[#e2557b]`}>
-          <ChartColumn size={28} />
-        </span>
-      </>
-    ),
-    app: (
-      <>
-        <span className={`${tile} left-1/2 top-1/2 h-28 w-24 -translate-x-1/2 -translate-y-1/2 bg-white text-[#3a4a8c]`}>
-          <ClipboardList size={50} strokeWidth={1.4} />
-        </span>
-        <span className={`${tile} left-[18%] top-[22%] h-14 w-14 rounded-full bg-[#f6c544] text-[#1d2230]`}>
-          <UserCheck size={26} />
-        </span>
-        <span className={`${tile} right-[18%] top-[55%] h-14 w-14 bg-[#1cb3d9] text-white`}>
-          <Workflow size={26} />
-        </span>
-      </>
-    ),
   }
   return (
     <div className={`relative overflow-hidden bg-cover ${className}`} aria-hidden="true">
@@ -118,10 +87,10 @@ export default function Projects() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {p.items.map((proj, i) => {
-          // Le premier projet est mis en avant sur toute la largeur
-          const featured = i === 0
+          // Chaque projet occupe toute la largeur : image à gauche, résumé à droite
+          const featured = true
           return (
-          <Reveal key={proj.id} delay={featured ? 0 : (i - 1) * 90} className={featured ? 'sm:col-span-2 lg:col-span-3' : ''}>
+          <Reveal key={proj.id} delay={i * 90} className={featured ? 'sm:col-span-2 lg:col-span-3' : ''}>
             <button
               type="button"
               onClick={() => open(proj.id)}

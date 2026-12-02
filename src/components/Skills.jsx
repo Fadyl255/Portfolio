@@ -1,4 +1,4 @@
-import { Compass, Database, Languages, Radar, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { Database, Languages, Radar, ShieldCheck, Wrench } from 'lucide-react'
 import { usePreferences } from '../context/Preferences.jsx'
 import { Reveal, Section, SectionTitle } from './ui.jsx'
 
@@ -7,9 +7,7 @@ const ICONS = {
   security: ShieldCheck,
   data: Database,
   tools: Wrench,
-  method: Sparkles,
   languages: Languages,
-  interests: Compass,
 }
 
 export default function Skills() {
@@ -24,7 +22,7 @@ export default function Skills() {
         {s.cards.map((card, i) => {
           const Icon = ICONS[card.id]
           return (
-            <Reveal key={card.id} delay={(i % 3) * 90} className="card flex flex-col items-center px-6 pb-8 pt-8 text-center transition-transform duration-300 hover:-translate-y-1">
+            <Reveal key={card.id} delay={(i % 3) * 90} className={`card flex flex-col items-center px-6 pb-8 pt-8 text-center transition-transform duration-300 hover:-translate-y-1 ${card.wide ? 'lg:col-span-2' : ''}`}>
               <span className="grid h-20 w-20 place-items-center rounded-full border-[5px] border-navy text-navy dark:border-bright dark:text-bright">
                 <Icon size={30} strokeWidth={1.75} />
               </span>
@@ -50,7 +48,7 @@ export default function Skills() {
               )}
 
               {card.chips && (
-                <ul className="mt-4 flex flex-wrap justify-center gap-2">
+                <ul className="mt-4 flex max-w-xl flex-wrap justify-center gap-2">
                   {card.chips.map((c) => (
                     <li key={c} className="rounded bg-accent-soft px-2.5 py-1 text-[13px] font-medium text-accent">
                       {c}
