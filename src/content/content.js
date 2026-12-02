@@ -107,9 +107,20 @@ export const content = {
       subtitle: 'Ce que je pratique au quotidien, en formation, en stage et dans mon laboratoire.',
       cards: [
         {
+          id: 'soc',
+          title: 'SOC & SIEM',
+          items: [
+            'SIEM Splunk : collecte, recherches SPL, alertes',
+            'Tableaux de bord de supervision SOC',
+            'Analyse des journaux Windows (Event IDs)',
+            "Active Directory & stratégies d'audit (GPO)",
+            'Splunk Universal Forwarder',
+          ],
+        },
+        {
           id: 'security',
           title: 'Sécurité & Réseaux',
-          items: ['Réseaux TCP/IP (formation CCNA)', 'Linux en ligne de commande', 'Wireshark — analyse de trafic', 'Nmap — découverte réseau', 'Virtualisation (VirtualBox)'],
+          items: ['Réseaux TCP/IP (formation CCNA)', 'Linux en ligne de commande', 'Wireshark — analyse de trafic', 'Nmap — découverte réseau', 'Virtualisation (VirtualBox, VMware)'],
         },
         {
           id: 'data',
@@ -119,7 +130,7 @@ export const content = {
         {
           id: 'tools',
           title: 'Outils & Technologies',
-          chips: ['Wireshark', 'Nmap', 'VirtualBox', 'Linux', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
+          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Kali Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'Linux', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
         },
         {
           id: 'method',
@@ -133,15 +144,11 @@ export const content = {
         },
         {
           id: 'languages',
-          title: 'Langues',
+          title: "Langues & intérêts",
           pairs: [
             ['Français', 'Professionnel'],
             ['Anglais', 'Courant'],
           ],
-        },
-        {
-          id: 'interests',
-          title: "Centres d'intérêt",
           items: ['Cybersécurité et veille technologique', 'Maintenance informatique', 'Sport', 'Automobile', 'Voyages'],
         },
       ],
@@ -353,9 +360,20 @@ export const content = {
       subtitle: 'What I practice every day, in training, during internships and in my lab.',
       cards: [
         {
+          id: 'soc',
+          title: 'SOC & SIEM',
+          items: [
+            'Splunk SIEM: data collection, SPL searches, alerts',
+            'SOC monitoring dashboards',
+            'Windows event log analysis (Event IDs)',
+            'Active Directory & audit policies (GPO)',
+            'Splunk Universal Forwarder',
+          ],
+        },
+        {
           id: 'security',
           title: 'Security & Networking',
-          items: ['TCP/IP networking (CCNA training)', 'Linux command line', 'Wireshark — traffic analysis', 'Nmap — network discovery', 'Virtualization (VirtualBox)'],
+          items: ['TCP/IP networking (CCNA training)', 'Linux command line', 'Wireshark — traffic analysis', 'Nmap — network discovery', 'Virtualization (VirtualBox, VMware)'],
         },
         {
           id: 'data',
@@ -365,7 +383,7 @@ export const content = {
         {
           id: 'tools',
           title: 'Tools & Technologies',
-          chips: ['Wireshark', 'Nmap', 'VirtualBox', 'Linux', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
+          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Kali Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'Linux', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
         },
         {
           id: 'method',
@@ -379,15 +397,11 @@ export const content = {
         },
         {
           id: 'languages',
-          title: 'Languages',
+          title: "Languages & Interests",
           pairs: [
             ['French', 'Professional'],
             ['English', 'Fluent'],
           ],
-        },
-        {
-          id: 'interests',
-          title: 'Interests',
           items: ['Cybersecurity & technology watch', 'IT maintenance', 'Sports', 'Cars', 'Travel'],
         },
       ],

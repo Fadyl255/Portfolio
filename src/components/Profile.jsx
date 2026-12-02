@@ -33,9 +33,9 @@ export default function Profile() {
             <img
               src={photo}
               alt={p.photoAlt}
-              width="520"
-              height="520"
-              className="aspect-square w-full rounded-md object-cover"
+              width="870"
+              height="1080"
+              className="aspect-[4/5] w-full rounded-md object-cover object-top"
             />
             <div className="mt-5 space-y-2 text-center text-sm font-semibold">
               <p className="inline-flex items-center gap-2">

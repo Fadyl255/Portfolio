@@ -1,8 +1,9 @@
-import { Compass, Database, Languages, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { Compass, Database, Languages, Radar, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
 import { usePreferences } from '../context/Preferences.jsx'
 import { Reveal, Section, SectionTitle } from './ui.jsx'
 
 const ICONS = {
+  soc: Radar,
   security: ShieldCheck,
   data: Database,
   tools: Wrench,
@@ -29,6 +30,17 @@ export default function Skills() {
               </span>
               <h3 className="mt-5 text-lg font-medium uppercase tracking-wide">{card.title}</h3>
 
+              {card.pairs && (
+                <dl className="mt-4 w-full max-w-[220px] space-y-2 text-[15px]">
+                  {card.pairs.map(([name, level]) => (
+                    <div key={name} className="flex justify-between border-b border-line pb-2">
+                      <dt className="font-semibold">{name}</dt>
+                      <dd className="text-muted">{level}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
               {card.items && (
                 <ul className="mt-4 space-y-1.5 text-[15px] text-muted">
                   {card.items.map((item) => (
@@ -45,17 +57,6 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              )}
-
-              {card.pairs && (
-                <dl className="mt-4 w-full max-w-[220px] space-y-2 text-[15px]">
-                  {card.pairs.map(([name, level]) => (
-                    <div key={name} className="flex justify-between border-b border-line pb-2">
-                      <dt className="font-semibold">{name}</dt>
-                      <dd className="text-muted">{level}</dd>
-                    </div>
-                  ))}
-                </dl>
               )}
             </Reveal>
           )
