@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import {
   ArrowUpRight,
+  Bell,
   ChartColumn,
   CirclePlus,
   ClipboardList,
@@ -9,8 +10,11 @@ import {
   Lock,
   Monitor,
   Network,
+  ScanSearch,
+  Server,
   ShieldCheck,
   UserCheck,
+  Users,
   Workflow,
   X,
 } from 'lucide-react'
@@ -23,6 +27,25 @@ import { Reveal, Section, SectionTitle } from './ui.jsx'
 function Cover({ id, className = '' }) {
   const tile = 'absolute grid place-items-center rounded-xl shadow-md'
   const art = {
+    soc: (
+      <>
+        <span className={`${tile} left-1/2 top-1/2 h-28 w-36 -translate-x-1/2 -translate-y-1/2 bg-[#1d2230] text-[#1cb3d9] dark:bg-[#2b3a66]`}>
+          <ScanSearch size={60} strokeWidth={1.4} />
+        </span>
+        <span className={`${tile} left-[18%] top-[20%] h-14 w-14 bg-[#3a4a8c] text-white`}>
+          <Server size={26} />
+        </span>
+        <span className={`${tile} left-[22%] top-[60%] h-12 w-12 rounded-full bg-white text-[#3a4a8c]`}>
+          <Users size={22} />
+        </span>
+        <span className={`${tile} right-[18%] top-[24%] h-12 w-12 rounded-full bg-[#e2557b] text-white`}>
+          <Bell size={22} />
+        </span>
+        <span className={`${tile} right-[22%] top-[62%] h-12 w-12 bg-[#f6c544] text-[#1d2230]`}>
+          <ChartColumn size={22} />
+        </span>
+      </>
+    ),
     lab: (
       <>
         <span className={`${tile} left-1/2 top-1/2 h-24 w-32 -translate-x-1/2 -translate-y-1/2 bg-[#3a4a8c] text-white`}>
@@ -94,26 +117,44 @@ export default function Projects() {
       <SectionTitle id="projects-title" title={p.title} subtitle={p.subtitle} />
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {p.items.map((proj, i) => (
-          <Reveal key={proj.id} delay={i * 90}>
+        {p.items.map((proj, i) => {
+          // Le premier projet est mis en avant sur toute la largeur
+          const featured = i === 0
+          return (
+          <Reveal key={proj.id} delay={featured ? 0 : (i - 1) * 90} className={featured ? 'sm:col-span-2 lg:col-span-3' : ''}>
             <button
               type="button"
               onClick={() => open(proj.id)}
-              className="card group block h-full w-full overflow-hidden text-left transition-transform duration-300 hover:-translate-y-1"
+              className={`card group block h-full w-full overflow-hidden text-left transition-transform duration-300 hover:-translate-y-1 ${
+                featured ? 'lg:grid lg:grid-cols-2' : ''
+              }`}
               aria-haspopup="dialog"
             >
-              <Cover id={proj.id} className="h-48 transition-transform duration-500 group-hover:scale-[1.03]" />
-              <div className="flex items-start justify-between gap-4 p-5">
+              <Cover id={proj.id} className={`transition-transform duration-500 group-hover:scale-[1.03] ${featured ? 'h-56 lg:h-full lg:min-h-[280px]' : 'h-48'}`} />
+              <div className={`flex items-start justify-between gap-4 p-5 ${featured ? 'lg:flex-col lg:justify-center lg:p-10' : ''}`}>
                 <div>
-                  <h3 className="text-lg font-medium leading-snug">{proj.title}</h3>
+                  <h3 className={`font-medium leading-snug ${featured ? 'text-xl lg:text-2xl' : 'text-lg'}`}>{proj.title}</h3>
                   <p className="mt-1 text-sm text-accent">{proj.category} /</p>
+                  {featured && (
+                    <>
+                      <p className="mt-4 hidden leading-relaxed text-muted lg:block">{proj.objective}</p>
+                      <ul className="mt-5 hidden flex-wrap gap-2 lg:flex">
+                        {proj.stack.slice(0, 6).map((s) => (
+                          <li key={s} className="rounded bg-accent-soft px-2.5 py-1 text-[13px] font-medium text-accent">
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
                 <CirclePlus size={30} strokeWidth={1.5} className="shrink-0 text-bright transition-transform group-hover:rotate-90" />
                 <span className="sr-only">{p.details}</span>
               </div>
             </button>
           </Reveal>
-        ))}
+          )
+        })}
       </div>
 
       <Reveal className="mt-10">
@@ -193,7 +234,8 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="gradient-btn mt-6 inline-flex items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold text-white"
                 >
-                  {current.title}
+                  <GithubIcon size={16} />
+                  {p.repoCta}
                   <ArrowUpRight size={16} />
                 </a>
               )}

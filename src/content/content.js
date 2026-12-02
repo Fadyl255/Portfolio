@@ -156,7 +156,26 @@ export const content = {
       done: 'Réalisations',
       stack: 'Technologies',
       githubCta: 'Voir mon GitHub',
+      repoCta: 'Voir le projet sur GitHub',
       items: [
+        {
+          id: 'soc',
+          category: 'Cybersécurité · SOC',
+          context: 'Projet personnel · documenté sur GitHub',
+          title: 'SOC Home Lab — Splunk, Active Directory & Kali',
+          objective:
+            'Centraliser les journaux de plusieurs machines dans un SIEM, provoquer moi-même des événements suspects et vérifier comment ils apparaissent côté SOC dans Splunk.',
+          role: 'Conception, installation et documentation complète du laboratoire, de A à Z, en 11 parties.',
+          highlights: [
+            'Laboratoire de quatre machines virtuelles sous VMware : Splunk Enterprise sur Ubuntu Server, contrôleur de domaine Windows Server 2022, poste Windows 10 et Kali Linux.',
+            'Domaine Active Directory soc.lab avec DNS, unités d’organisation et stratégies d’audit déployées par GPO.',
+            'Collecte des journaux Windows et Linux avec le Splunk Universal Forwarder.',
+            'Détections SPL validées : échecs de connexion (4625), verrouillage de compte (4740), ajout et retrait de groupe AD (4728, 4732, 4729, 4733), échecs SSH.',
+            'Alertes Splunk et tableau de bord « SOC Overview » rassemblant les détections.',
+          ],
+          stack: ['Splunk', 'SPL', 'Active Directory', 'Windows Server 2022', 'Kali Linux', 'Ubuntu Server', 'VMware', 'GPO'],
+          link: 'https://github.com/Fadyl255/SOC-Home-Lab',
+        },
         {
           id: 'lab',
           category: 'Cybersécurité',
@@ -383,7 +402,26 @@ export const content = {
       done: 'What I did',
       stack: 'Technologies',
       githubCta: 'See my GitHub',
+      repoCta: 'View the project on GitHub',
       items: [
+        {
+          id: 'soc',
+          category: 'Cybersecurity · SOC',
+          context: 'Personal project · documented on GitHub',
+          title: 'SOC Home Lab — Splunk, Active Directory & Kali',
+          objective:
+            'Centralize logs from several machines in a SIEM, generate suspicious events myself and check how they show up on the SOC side in Splunk.',
+          role: 'Designed, built and fully documented the lab end to end, in 11 parts.',
+          highlights: [
+            'Four-VM lab on VMware: Splunk Enterprise on Ubuntu Server, Windows Server 2022 domain controller, Windows 10 workstation and Kali Linux.',
+            'Active Directory domain soc.lab with DNS, organizational units and audit policies deployed through GPO.',
+            'Windows and Linux log collection with the Splunk Universal Forwarder.',
+            'Validated SPL detections: failed logons (4625), account lockout (4740), AD group membership changes (4728, 4732, 4729, 4733), SSH failures.',
+            'Splunk alerts and a “SOC Overview” dashboard bringing the detections together.',
+          ],
+          stack: ['Splunk', 'SPL', 'Active Directory', 'Windows Server 2022', 'Kali Linux', 'Ubuntu Server', 'VMware', 'GPO'],
+          link: 'https://github.com/Fadyl255/SOC-Home-Lab',
+        },
         {
           id: 'lab',
           category: 'Cybersecurity',
