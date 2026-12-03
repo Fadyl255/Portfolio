@@ -4,9 +4,10 @@ import {
   Bell,
   ChartColumn,
   CirclePlus,
-  Lock,
+  Crosshair,
+  FileText,
   Monitor,
-  Network,
+  Radar,
   ScanSearch,
   Server,
   ShieldCheck,
@@ -41,19 +42,22 @@ function Cover({ id, className = '' }) {
         </span>
       </>
     ),
-    lab: (
+    recon: (
       <>
-        <span className={`${tile} left-1/2 top-1/2 h-24 w-32 -translate-x-1/2 -translate-y-1/2 bg-[#3a4a8c] text-white`}>
-          <Monitor size={58} strokeWidth={1.4} />
+        <span className={`${tile} left-1/2 top-1/2 h-28 w-36 -translate-x-1/2 -translate-y-1/2 bg-[#1d2230] text-[#1cb3d9] dark:bg-[#2b3a66]`}>
+          <Radar size={60} strokeWidth={1.4} />
         </span>
-        <span className={`${tile} left-[58%] top-[52%] h-12 w-12 rounded-full bg-[#f6c544] text-[#1d2230]`}>
+        <span className={`${tile} left-[18%] top-[22%] h-12 w-12 rounded-full bg-[#e2557b] text-white`}>
+          <Crosshair size={22} />
+        </span>
+        <span className={`${tile} left-[22%] top-[62%] h-12 w-12 bg-white text-[#3a4a8c]`}>
+          <Monitor size={22} />
+        </span>
+        <span className={`${tile} right-[18%] top-[24%] h-14 w-14 bg-[#3a4a8c] text-white`}>
           <ShieldCheck size={26} />
         </span>
-        <span className={`${tile} left-[22%] top-[22%] h-10 w-10 bg-white text-[#1cb3d9]`}>
-          <Network size={20} />
-        </span>
-        <span className={`${tile} right-[20%] top-[18%] h-9 w-9 rounded-full bg-[#e2557b] text-white`}>
-          <Lock size={16} />
+        <span className={`${tile} right-[22%] top-[62%] h-12 w-12 rounded-full bg-[#f6c544] text-[#1d2230]`}>
+          <FileText size={22} />
         </span>
       </>
     ),
