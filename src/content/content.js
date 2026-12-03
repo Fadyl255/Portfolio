@@ -58,10 +58,10 @@ export const content = {
     profile: {
       title: 'Mon Profil',
       photoAlt: 'Photo de Fadyl Akolawole Eisse',
-      status: 'Disponible pour un poste à temps plein',
+      status: 'Disponible pour un stage de 6 mois ou plus',
       location: "Abidjan, Côte d'Ivoire",
       paragraphs: [
-        "En dernière année de Bachelor Business Informatique et étudiant en Computer Science Technology, je recherche un poste à temps plein en informatique, avec pour cap l'analyse de sécurité en SOC.",
+        "En dernière année de Bachelor Business Informatique et étudiant en Computer Science Technology, je recherche un stage professionnel de 6 mois ou plus en informatique, avec pour cap l'analyse de sécurité en SOC.",
         "Ma formation CCNA et mon laboratoire personnel me permettent de lire le trafic réseau et d'en comprendre le fonctionnement. Mes deux stages m'ont appris à traiter des données avec méthode et à repérer rapidement une incohérence.",
         "Ma formation en Business Informatique m'apporte la compréhension des processus de l'entreprise et la capacité à m'adapter à des missions variées, y compris hors informatique.",
       ],
@@ -141,7 +141,7 @@ export const content = {
           id: 'tools',
           title: 'Outils & Technologies',
           wide: true,
-          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
+          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Sysmon', 'Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
         },
         {
           id: 'languages',
@@ -284,10 +284,10 @@ export const content = {
     profile: {
       title: 'My Profile',
       photoAlt: 'Photo of Fadyl Akolawole Eisse',
-      status: 'Open to a full-time position',
+      status: 'Open to a 6-month+ internship',
       location: "Abidjan, Côte d'Ivoire",
       paragraphs: [
-        "In the final year of a Bachelor's in Business Information Technology and studying Computer Science Technology, I am seeking a full-time IT position, with the goal of becoming a SOC security analyst.",
+        "In the final year of a Bachelor's in Business Information Technology and studying Computer Science Technology, I am seeking a professional internship of 6 months or more in IT, with the goal of becoming a SOC security analyst.",
         'My CCNA training and personal lab allow me to read network traffic and understand how it works. My two internships taught me to handle data methodically and to quickly spot inconsistencies.',
         'My Business IT background gives me an understanding of business processes and the ability to adapt to a wide range of assignments, including outside IT.',
       ],
@@ -365,7 +365,7 @@ export const content = {
           id: 'tools',
           title: 'Tools & Technologies',
           wide: true,
-          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
+          chips: ['Splunk', 'Active Directory', 'Windows Server', 'Sysmon', 'Linux', 'Wireshark', 'Nmap', 'VMware', 'VirtualBox', 'TCP/IP', 'SQL', 'Python', 'Odoo', 'Excel', 'Word', 'PowerPoint'],
         },
         {
           id: 'languages',
